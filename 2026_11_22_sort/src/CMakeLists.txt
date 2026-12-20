@@ -19,7 +19,7 @@ set_target_properties(sort_lib PROPERTIES
 
 if(MINGW)
     target_link_options(sort_lib PRIVATE -Wl,--export-all-symbols)
-endif(
+endif()
 
 add_executable(bubble_sort_test
     test/bubble_sort_test.cpp
