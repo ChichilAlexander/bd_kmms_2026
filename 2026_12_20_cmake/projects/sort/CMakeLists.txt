@@ -5,7 +5,7 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 
-add_subdirectory(googletest)
+add_subdirectory(lib/googletest)
 
 add_library(sort_lib SHARED
     sort/sort.cpp
