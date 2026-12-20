@@ -7,10 +7,19 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 add_subdirectory(googletest)
 
-add_library(sort_lib STATIC
+add_library(sort_lib SHARED
     sort/sort.cpp
 )
+
 target_include_directories(sort_lib PUBLIC sort)
+
+set_target_properties(sort_lib PROPERTIES
+    WINDOWS_EXPORT_ALL_SYMBOLS ON
+)
+
+if(MINGW)
+    target_link_options(sort_lib PRIVATE -Wl,--export-all-symbols)
+endif(
 
 add_executable(bubble_sort_test
     test/bubble_sort_test.cpp
@@ -184,3 +193,18 @@ gtest_discover_tests(quick_sort_test)
 gtest_discover_tests(selection_sort_test)
 gtest_discover_tests(shaker_sort_test)
 gtest_discover_tests(shell_sort_test)
+
+
+if(WIN32)
+    foreach(test_target
+        bubble_sort_test
+        # ... остальные 16 целей ...
+    )
+        add_custom_command(TARGET ${test_target} POST_BUILD
+            COMMAND ${CMAKE_COMMAND} -E copy_if_different
+                $<TARGET_RUNTIME_DLLS:${test_target}>
+                $<TARGET_FILE_DIR:${test_target}>
+            COMMAND_EXPAND_LISTS
+        )
+    endforeach()
+endif()
