@@ -21,6 +21,13 @@ if(MINGW)
     target_link_options(sort_lib PRIVATE -Wl,--export-all-symbols)
 endif()
 
+add_executable(time_per_sort
+    test/time_per_sort.cpp
+)
+target_link_libraries(time_per_sort PRIVATE
+    sort_lib
+)
+
 add_executable(bubble_sort_test
     test/bubble_sort_test.cpp
 )
